@@ -1,0 +1,28 @@
+{
+  "business_name": "Aarya Boutique",
+  "description": "Handmade ethnic wear for women. Ships across India from Chennai.",
+  "tone": "Warm, friendly, short sentences, light emoji use. Reply in the customer's language (English, Tamil or Hindi).",
+  "products": [
+    {"name": "Cotton Kurti", "price": "₹899", "sizes": "S-XXL", "notes": "6 colours"},
+    {"name": "Silk Saree", "price": "₹3,499", "sizes": "Free size", "notes": "Blouse piece included"},
+    {"name": "Lehenga Set", "price": "₹5,999", "sizes": "S-XL", "notes": "Made to order, 10 days"}
+  ],
+  "faqs": [
+    {"q": "Shipping", "a": "Free shipping above ₹1,500. Delivery in 3-6 days. COD available."},
+    {"q": "Returns", "a": "7-day exchange for unused items. No refunds on sale items."},
+    {"q": "Payment", "a": "UPI, cards, or COD."}
+  ],
+  "links": {
+    "order": "https://example.com/shop",
+    "size_chart": "https://example.com/size-chart"
+  },
+  "rules": [
+    "Never offer discounts that are not listed here.",
+    "For order-status, damaged items or refunds, hand over to a human."
+  ],
+  "comment_keywords": {
+    "PRICE": "Hi! 💖 Thanks for your interest. Here are our prices and the order link: https://example.com/shop",
+    "LINK": "Here's the link to shop the collection: https://example.com/shop ✨"
+  },
+  "handoff_message": "Thanks! I've passed this to our team and someone will reply here shortly 🙏"
+}
