@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.wishpal.wishpal"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(37, flutter.compileSdkVersion) // flutter_local_notifications needs 37+
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
