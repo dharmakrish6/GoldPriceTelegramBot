@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(1.32) translate(-512 -505)">  <!-- speech bubble -->
+  <path d="M512 190c-190 0-330 128-330 290 0 92 45 172 118 226l-30 118 128-66c36 9 74 13 114 13 190 0 330-130 330-291S702 190 512 190z" fill="#ffffff"/>
+  <!-- cake: plate -->
+  <rect x="336" y="586" width="352" height="26" rx="13" fill="#5E35B1"/>
+  <!-- bottom tier -->
+  <rect x="362" y="478" width="300" height="112" rx="22" fill="#FF8A65"/>
+  <path d="M362 512c25 22 50 22 75 0s50-22 75 0 50 22 75 0 50-22 75 0v-12c0-12-10-22-22-22H384c-12 0-22 10-22 22z" fill="#FFE0B2"/>
+  <!-- top tier -->
+  <rect x="412" y="396" width="200" height="86" rx="18" fill="#F06292"/>
+  <path d="M412 424c17 15 33 15 50 0s33-15 50 0 33 15 50 0 33-15 50 0v-10c0-10-8-18-18-18H430c-10 0-18 8-18 18z" fill="#FCE4EC"/>
+  <!-- candle -->
+  <rect x="500" y="330" width="24" height="70" rx="8" fill="#FFD54F"/>
+  <path d="M512 262c22 28 30 44 30 58a30 30 0 0 1-60 0c0-14 8-30 30-58z" fill="#FFB300"/>
+  <path d="M512 292c9 12 13 20 13 27a13 13 0 0 1-26 0c0-7 4-15 13-27z" fill="#FFF8E1"/>
+</g></svg>

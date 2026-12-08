@@ -13,6 +13,7 @@ import '../widgets/common.dart';
 import 'broadcast_screen.dart';
 import 'import_screen.dart';
 import 'insights_screen.dart';
+import 'privacy_screen.dart';
 import 'templates_screen.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -284,6 +285,11 @@ class MoreScreen extends StatelessWidget {
             );
             if (ok == true) await store.clearAll();
           },
+        ),
+        ListTile(
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: const Text('Privacy policy'),
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyScreen())),
         ),
         const Padding(
           padding: EdgeInsets.all(16),

@@ -52,6 +52,10 @@ flutter analyze
 flutter test
 ```
 
+## Publishing to Google Play
+
+Store listing text, Data safety and content-rating answers, graphics and the release checklist are in [`store/PLAY_STORE.md`](store/PLAY_STORE.md). The privacy policy is [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md).
+
 ## How it works
 
 | Piece | Where |

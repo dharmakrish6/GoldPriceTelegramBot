@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wishpal/core/models.dart';
 import 'package:wishpal/data/store.dart';
 import 'package:wishpal/main.dart';
+import 'package:wishpal/screens/import_screen.dart';
+import 'package:provider/provider.dart';
 import 'package:wishpal/services/importers.dart';
 
 Future<AppStore> sampleStore() async {
@@ -94,5 +96,34 @@ void main() {
     await store.restoreBackup(json);
     expect(store.persons, hasLength(2));
     expect(store.wishes, hasLength(1));
+  });
+
+  testWidgets('contacts import shows a disclosure first; declining asks for nothing', (tester) async {
+    final store = await sampleStore();
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: store,
+      child: const MaterialApp(home: ImportScreen()),
+    ));
+    await tester.tap(find.text('Phone contacts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Allow access to your contacts?'), findsOneWidget);
+    expect(find.textContaining('never uploaded, shared or sold'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Allow access to your contacts?'), findsNothing);
+  });
+
+  testWidgets('privacy policy is reachable from More', (tester) async {
+    final store = await sampleStore();
+    await tester.pumpWidget(WishPalApp(store: store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Privacy policy'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('Privacy policy'));
+    await tester.pumpAndSettle();
+    expect(find.text('WishPal Privacy Policy'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Contacts permission'), 300, scrollable: find.byType(Scrollable).last);
+    expect(find.text('Contacts permission'), findsOneWidget);
   });
 }

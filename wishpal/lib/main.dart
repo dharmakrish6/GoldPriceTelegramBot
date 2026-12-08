@@ -34,7 +34,7 @@ class WishPalApp extends StatelessWidget {
   const WishPalApp({super.key, required this.store});
 
   ThemeData _theme(Brightness b) => ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF128C7E), brightness: b),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7C4DFF), brightness: b),
         useMaterial3: true,
         inputDecorationTheme: const InputDecorationTheme(isDense: true),
       );

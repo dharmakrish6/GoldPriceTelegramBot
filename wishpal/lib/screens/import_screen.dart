@@ -46,7 +46,44 @@ class _ImportScreenState extends State<ImportScreen> {
     }
   }
 
+  /// Prominent disclosure shown before the system permission prompt
+  /// (Google Play User Data policy).
+  Future<bool> _disclose({required IconData icon, required String what, required String reads}) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: Icon(icon),
+        title: Text('Allow access to your $what?'),
+        content: Text(
+          'WishPal reads $reads so you can choose which birthdays and occasions to import.\n\n'
+          'This information is stored only on this phone. It is never uploaded, shared or sold. '
+          'Only the entries you select are saved, and you can delete them at any time.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Not now')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Continue')),
+        ],
+      ),
+    );
+    return ok ?? false;
+  }
+
+  Future<void> _fromContacts() async {
+    final ok = await _disclose(
+      icon: Icons.contacts,
+      what: 'contacts',
+      reads: 'the names, phone numbers, birthdays and anniversaries saved in your contacts',
+    );
+    if (ok) await _run(Importers.fromDeviceContacts, 'From contacts');
+  }
+
   Future<void> _fromCalendar() async {
+    final ok = await _disclose(
+      icon: Icons.calendar_month,
+      what: 'calendars',
+      reads: 'the titles and dates of events in the calendars you pick, for the next 12 months,',
+    );
+    if (!ok) return;
     await _run(() async {
       final cals = await Importers.deviceCalendars();
       if (!mounted) return null;
@@ -76,7 +113,7 @@ class _ImportScreenState extends State<ImportScreen> {
             icon: Icons.contacts,
             title: 'Phone contacts',
             subtitle: 'Imports birthdays, anniversaries and WhatsApp numbers saved in your contacts.',
-            onTap: busy ? null : () => _run(Importers.fromDeviceContacts, 'From contacts'),
+            onTap: busy ? null : _fromContacts,
           ),
           _Option(
             icon: Icons.upload_file,
