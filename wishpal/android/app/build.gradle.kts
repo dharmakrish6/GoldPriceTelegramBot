@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.wishpal.wishpal"
+    namespace = "com.techieqa.wishpal"
     compileSdk = maxOf(37, flutter.compileSdkVersion) // flutter_local_notifications needs 37+
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.wishpal.wishpal"
+        applicationId = "com.techieqa.wishpal"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(24, flutter.minSdkVersion) // device_calendar_plus needs 24+

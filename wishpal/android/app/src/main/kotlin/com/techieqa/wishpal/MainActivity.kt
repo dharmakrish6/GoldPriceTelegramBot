@@ -1,4 +1,4 @@
-package com.wishpal.wishpal
+package com.techieqa.wishpal
 
 import io.flutter.embedding.android.FlutterActivity
 
