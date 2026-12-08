@@ -1,0 +1,36 @@
+name: WishPal app
+
+on:
+  push:
+    paths: ["wishpal/**", ".github/workflows/wishpal.yml"]
+  pull_request:
+    paths: ["wishpal/**", ".github/workflows/wishpal.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wishpal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wishpal-apk
+          path: wishpal/build/app/outputs/flutter-apk/app-release.apk
